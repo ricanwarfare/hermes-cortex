@@ -522,7 +522,7 @@ hooks:
 def test_pre_llm_recent_context_first_turn_skips_later_turn(
     tmp_path: Path, monkeypatch
 ) -> None:
-    cfg_path = _runtime_cfg(tmp_path, """
+    cfg_path = _runtime_cfg(tmp_path, f"""
 hooks:
   skill_context:
     enabled: false
@@ -530,6 +530,7 @@ hooks:
     enabled: true
     source: session_summary
     when: first_turn
+    state_db_path: {tmp_path / "no-state.db"}
   dynamic_context:
     enabled: false
 """)
